@@ -1,0 +1,19 @@
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+
+        nums.sort()
+
+        longest=0
+        cur_long=1
+
+        for i in range(1, len(nums)):
+            if nums[i]==nums[i-1]:
+                continue
+
+            if nums[i]==nums[i-1]+1: 
+                cur_long= cur_long+1
+
+            longest=max(longest,cur_long)
+
+        return longest
+        
